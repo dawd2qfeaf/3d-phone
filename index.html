@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b10">
+  <title>PHONE LAB — Inside the Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="nav">
+    <a class="brand" href="#home"><span class="brand-mark">P</span><span>PHONE<span class="brand-light">LAB</span></span></a>
+    <nav>
+      <a href="#anatomy">ANATOMY</a>
+      <a href="#components">COMPONENTS</a>
+      <a href="#process">HOW IT WORKS</a>
+    </nav>
+    <a class="nav-cta" href="#anatomy">Explore <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="pulse"></span> INTERACTIVE TECHNOLOGY EXPERIENCE</div>
+        <h1>BEYOND<br><span>THE SCREEN.</span></h1>
+        <p>Discover the hidden technology, tiny components, and ingenious systems that make your smartphone work.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#anatomy">EXPLORE PHONE <span>↗</span></a>
+          <a class="text-link" href="#process">How it works <span>↓</span></a>
+        </div>
+        <div class="hero-meta"><span>01 / 03</span><span class="meta-line"></span><span>THE DEVICE, REIMAGINED</span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+        <div class="hero-glow"></div>
+        <div id="hero-canvas" class="phone-canvas" aria-label="Interactive 3D smartphone"></div>
+        <div class="floating-label label-top"><span class="label-dot"></span> PRECISION ENGINEERING</div>
+        <div class="floating-label label-bottom">360° <span>ROTATE TO EXPLORE</span></div>
+        <div class="hero-scroll"><span></span> SCROLL TO DISCOVER</div>
+      </div>
+    </section>
+
+    <section class="section anatomy-section" id="anatomy">
+      <div class="section-heading reveal">
+        <div><div class="eyebrow">01 — INSIDE THE DEVICE</div><h2>Every layer.<br><span>Every purpose.</span></h2></div>
+        <p>Take a closer look at the engineering hidden beneath the glass. Drag to rotate, select a component, or pull the device apart.</p>
+      </div>
+      <div class="anatomy-layout">
+        <div class="anatomy-stage">
+          <div class="stage-grid"></div>
+          <div class="stage-topline"><span>PHONE / MODEL 01</span><span class="live-dot">LIVE 3D</span></div>
+          <div id="anatomy-canvas" class="phone-canvas anatomy-canvas"></div>
+          <div class="stage-hint">↔ DRAG TO ROTATE</div>
+          <div class="stage-controls">
+            <button class="control-btn" id="assemble-btn">ASSEMBLE</button>
+            <button class="control-btn active" id="disassemble-btn">DISASSEMBLE <span>↗</span></button>
+            <button class="control-btn icon-btn" id="reset-view" title="Reset view">↺</button>
+          </div>
+        </div>
+        <aside class="component-panel" id="component-panel">
+          <div class="panel-header"><span>COMPONENT / 01</span><button id="close-panel" aria-label="Close panel">×</button></div>
+          <div class="component-visual" id="component-visual"><div class="visual-ring"></div><div class="visual-chip">CPU</div></div>
+          <div class="component-info">
+            <div class="component-kicker" id="component-kicker">CORE SYSTEM</div>
+            <h3 id="component-name">Processor</h3>
+            <p id="component-description">The processor is the smartphone's command center. It executes instructions, processes information, and coordinates the activities of the device.</p>
+            <div class="info-divider"></div>
+            <div class="info-label">HOW IT WORKS</div>
+            <p class="info-detail" id="component-how">Data enters the processor, is handled by billions of microscopic transistors, then instructions are sent to the right components.</p>
+            <div class="fact-box"><span>✳</span><p id="component-fact">Modern processors can contain billions of transistors on a tiny chip.</p></div>
+          </div>
+        </aside>
+      </div>
+      <div class="component-strip" id="components">
+        <button class="component-tab selected" data-component="processor"><span>01</span> Processor <i>↗</i></button>
+        <button class="component-tab" data-component="display"><span>02</span> Display <i>↗</i></button>
+        <button class="component-tab" data-component="battery"><span>03</span> Battery <i>↗</i></button>
+        <button class="component-tab" data-component="motherboard"><span>04</span> Motherboard <i>↗</i></button>
+        <button class="component-tab" data-component="camera"><span>05</span> Camera <i>↗</i></button>
+        <button class="component-tab" data-component="speaker"><span>06</span> Speaker <i>↗</i></button>
+      </div>
+    </section>
+
+    <section class="section process-section" id="process">
+      <div class="section-heading reveal">
+        <div><div class="eyebrow">02 — TECHNOLOGY IN MOTION</div><h2>Small actions.<br><span>Complex systems.</span></h2></div>
+        <p>Explore the invisible chain of events behind everyday smartphone experiences. Choose a process and play the simulation.</p>
+      </div>
+      <div class="process-tabs" role="tablist">
+        <button class="process-tab active" data-process="touch"><span>01</span> TOUCHSCREEN</button>
+        <button class="process-tab" data-process="camera"><span>02</span> CAMERA</button>
+        <button class="process-tab" data-process="battery"><span>03</span> BATTERY</button>
+      </div>
+      <div class="simulation">
+        <div class="simulation-copy">
+          <div class="eyebrow" id="sim-eyebrow">INPUT → RESPONSE</div>
+          <h3 id="sim-title">A touch becomes<br>an action.</h3>
+          <p id="sim-description">Your finger changes the electrical field on the screen. Sensors detect the location, the processor interprets it, and the display responds.</p>
+          <button class="button button-primary" id="play-sim">PLAY SIMULATION <span>▶</span></button>
+          <button class="text-link reset-sim" id="reset-sim">Reset sequence ↺</button>
+        </div>
+        <div class="flow-visual">
+          <div class="flow-track" id="flow-track">
+            <div class="flow-node" data-step="0"><div class="node-icon">◉</div><span>TOUCH</span></div>
+            <div class="flow-line"><i></i></div>
+            <div class="flow-node" data-step="1"><div class="node-icon">⌁</div><span>SENSOR</span></div>
+            <div class="flow-line"><i></i></div>
+            <div class="flow-node" data-step="2"><div class="node-icon">▦</div><span>PROCESSOR</span></div>
+            <div class="flow-line"><i></i></div>
+            <div class="flow-node" data-step="3"><div class="node-icon">✧</div><span>RESPONSE</span></div>
+          </div>
+          <div class="flow-caption"><span class="flow-status" id="flow-status">READY TO RUN</span><span>SEQUENCE 01</span></div>
+          <div class="simulation-screen" id="simulation-screen"><div class="screen-circle"></div><span>INTERACTION<br>READY</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#home"><span class="brand-mark">P</span><span>PHONE<span class="brand-light">LAB</span></span></a>
+    <p>Curiosity, engineered.</p>
+    <span class="footer-right">© 2026 PHONE LAB / AN INTERACTIVE EXPLORATION</span>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
