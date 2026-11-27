@@ -104,8 +104,8 @@
           <div class="eyebrow" id="sim-eyebrow">INPUT → RESPONSE</div>
           <h3 id="sim-title">A touch becomes<br>an action.</h3>
           <p id="sim-description">Your finger changes the electrical field on the screen. Sensors detect the location, the processor interprets it, and the display responds.</p>
-          <button class="button button-primary" id="play-sim">PLAY SIMULATION <span>▶</span></button>
-          <button class="text-link reset-sim" id="reset-sim">Reset sequence ↺</button>
+          <button class="button button-primary" id="play-sim"><span id="play-text">PLAY SIMULATION</span><span id="play-icon">▶</span></button>
+          <button class="text-link reset-sim" id="reset-sim" hidden>Replay from start ↺</button>
         </div>
         <div class="flow-visual">
           <div class="flow-track" id="flow-track">
@@ -117,8 +117,17 @@
             <div class="flow-line"><i></i></div>
             <div class="flow-node" data-step="3"><div class="node-icon">✧</div><span>RESPONSE</span></div>
           </div>
+          <div class="sim-stage" id="sim-stage">
+            <canvas id="sim-canvas" role="img" aria-label="Animated diagram showing how a signal travels through the phone"></canvas>
+            <button class="sim-overlay" id="sim-overlay" aria-label="Play simulation"><span>▶</span></button>
+          </div>
+          <div class="sim-progress" id="sim-progress" aria-label="Simulation timeline"><i id="sim-progress-fill"></i><b style="left:25%"></b><b style="left:50%"></b><b style="left:75%"></b></div>
+          <div class="step-card in" id="step-card" aria-live="polite">
+            <div class="step-kicker" id="step-kicker">READY</div>
+            <h4 id="step-title">Press play to begin</h4>
+            <p id="step-text">Follow the signal through the phone, one stage at a time.</p>
+          </div>
           <div class="flow-caption"><span class="flow-status" id="flow-status">READY TO RUN</span><span>SEQUENCE 01</span></div>
-          <div class="simulation-screen" id="simulation-screen"><div class="screen-circle"></div><span>INTERACTION<br>READY</span></div>
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { initSimulation } from './simulation.js';
 /* PHONE LAB — UI logic. The 3D engine lives in phone3d.js */
 const componentData = {
   processor: {name:'Processor',kicker:'CORE SYSTEM',short:'CPU',color:0x22d3ee,description:'The processor is the smartphone’s command center. It executes instructions, processes information, and coordinates the activities of the device.',how:'Data enters the processor, is handled by billions of microscopic transistors, then instructions are sent to the right components.',fact:'Modern processors can contain billions of transistors on a tiny chip.'},
@@ -62,15 +63,5 @@ async function initPhones(){
 }
 initPhones();
 
-// Process simulation content and sequences
-const processData={
-  touch:{eyebrow:'INPUT → RESPONSE',title:'A touch becomes<br>an action.',description:'Your finger changes the electrical field on the screen. Sensors detect the location, the processor interprets it, and the display responds.',steps:['TOUCH','SENSOR','PROCESSOR','RESPONSE'],icons:['◉','⌁','▦','✧'],caption:'Your fingertip is detected as a change in capacitance.'},
-  camera:{eyebrow:'LIGHT → IMAGE',title:'Light becomes<br>a photograph.',description:'Light passes through the lens and reaches the image sensor. The processor turns sensor data into a finished image.',steps:['LIGHT','LENS','SENSOR','IMAGE'],icons:['☼','◉','▦','▧'],caption:'The sensor converts incoming light into electrical signals.'},
-  battery:{eyebrow:'POWER → ENERGY',title:'Stored energy<br>keeps you moving.',description:'Charging circuitry manages incoming power. The battery stores energy and supplies it to the components when needed.',steps:['POWER','CIRCUIT','BATTERY','DEVICE'],icons:['ϟ','⌁','▰','✦'],caption:'Energy is delivered through regulated power circuits.'}
-};
-let currentProcess='touch',running=false,simTimer;
-function setProcess(key){currentProcess=key;const d=processData[key];document.querySelectorAll('.process-tab').forEach(t=>t.classList.toggle('active',t.dataset.process===key));document.getElementById('sim-eyebrow').textContent=d.eyebrow;document.getElementById('sim-title').innerHTML=d.title;document.getElementById('sim-description').textContent=d.description;const nodes=document.querySelectorAll('.flow-node');nodes.forEach((n,i)=>{n.querySelector('span').textContent=d.steps[i];n.querySelector('.node-icon').textContent=d.icons[i];n.classList.remove('active')});document.querySelectorAll('.flow-line').forEach(l=>l.classList.remove('running'));document.getElementById('flow-status').textContent='READY TO RUN';document.getElementById('simulation-screen').classList.remove('show');document.getElementById('simulation-screen').querySelector('span').innerHTML='INTERACTION<br>READY';running=false;clearTimeout(simTimer);}
-document.querySelectorAll('.process-tab').forEach(t=>t.addEventListener('click',()=>setProcess(t.dataset.process)));
-function playSimulation(){clearTimeout(simTimer);const nodes=[...document.querySelectorAll('.flow-node')],lines=[...document.querySelectorAll('.flow-line')];nodes.forEach(n=>n.classList.remove('active'));lines.forEach(l=>l.classList.remove('running'));document.getElementById('simulation-screen').classList.add('show');document.getElementById('flow-status').textContent='SIMULATION RUNNING';let i=0;function step(){if(i<nodes.length){nodes[i].classList.add('active');if(i>0)lines[i-1].classList.add('running');i++;simTimer=setTimeout(step,850);}else{lines.forEach(l=>l.classList.remove('running'));document.getElementById('flow-status').textContent='SEQUENCE COMPLETE';document.getElementById('simulation-screen').querySelector('span').innerHTML=processData[currentProcess].steps.at(-1)+'<br>COMPLETE';running=false;}}running=true;step();}
-document.getElementById('play-sim').addEventListener('click',playSimulation);
-document.getElementById('reset-sim').addEventListener('click',()=>setProcess(currentProcess));
+
+initSimulation();

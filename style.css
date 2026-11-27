@@ -37,3 +37,38 @@
   .part-label{font-size:8px}.part-label u{width:20px}
 }
 @media(prefers-reduced-motion:reduce){.phone-canvas.loading:after{animation-duration:2s}}
+
+/* ===== Simulation player ===== */
+.flow-visual{gap:14px;justify-content:flex-start}
+.flow-track{padding:4px 0}
+.flow-node{cursor:pointer;outline:none}
+.flow-node:focus-visible .node-icon{border-color:var(--cyan)}
+.flow-node:hover .node-icon{border-color:rgba(34,211,238,.5)}
+.flow-node.current .node-icon{animation:nodepulse 1.5s ease-in-out infinite}
+@keyframes nodepulse{50%{box-shadow:0 0 34px rgba(34,211,238,.38)}}
+.flow-line.done{background:rgba(34,211,238,.55)}
+.flow-caption{margin:0 4px}
+.sim-stage{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 28% 45%,rgba(34,211,238,.07),transparent 62%),#090e14}
+.sim-stage canvas{display:block;width:100%;height:auto;aspect-ratio:2/1}
+.sim-overlay{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(8,11,16,.38);transition:opacity .45s}
+.sim-overlay span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;padding-left:4px;font-size:18px;color:var(--cyan);border:1px solid var(--cyan);background:rgba(34,211,238,.08);box-shadow:0 0 30px rgba(34,211,238,.25);animation:ovpulse 2.2s ease-in-out infinite}
+.sim-overlay.hidden{opacity:0;pointer-events:none}
+@keyframes ovpulse{50%{transform:scale(1.09);box-shadow:0 0 46px rgba(34,211,238,.42)}}
+.sim-progress{position:relative;height:16px;margin:-4px 2px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.sim-progress:before{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:rgba(255,255,255,.09)}
+.sim-progress i{position:relative;display:block;height:3px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 10px rgba(34,211,238,.5)}
+.sim-progress i:after{content:"";position:absolute;right:-5px;top:-3.5px;width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.sim-progress b{position:absolute;top:50%;width:1px;height:9px;background:rgba(255,255,255,.2);transform:translateY(-50%);pointer-events:none}
+.step-card{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:6px;padding:14px 16px;min-height:104px}
+.step-card.in>*{animation:stepin .45s ease both}
+.step-card.in>*:nth-child(2){animation-delay:.05s}.step-card.in>*:nth-child(3){animation-delay:.1s}
+@keyframes stepin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.step-kicker{font-size:9px;letter-spacing:1.6px;color:var(--cyan)}
+.step-card h4{font:600 16px "Space Grotesk",sans-serif;letter-spacing:-.3px;margin:8px 0 6px}
+.step-card p{margin:0;font-size:12px;line-height:1.65;color:var(--muted)}
+#play-text{font-size:10px}
+#play-icon{min-width:14px;text-align:center}
+.reset-sim[hidden]{display:none}
+.simulation{min-height:0}
+@media(max-width:720px){.flow-visual{padding:18px 14px;gap:12px}.step-card{padding:12px 14px;min-height:112px}.step-card h4{font-size:15px}.sim-overlay span{width:50px;height:50px}}
+@media(prefers-reduced-motion:reduce){.sim-overlay span,.flow-node.current .node-icon{animation:none}}
